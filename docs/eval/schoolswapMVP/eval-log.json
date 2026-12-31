@@ -1,0 +1,135 @@
+{
+  "created_at": "2026-12-30T16:01:41.570Z",
+  "entries": [
+    {
+      "actor": {
+        "user_name": null,
+        "user_name_source": "unavailable"
+      },
+      "artifacts": [
+        "docs/specs/active/schoolswapMVP/spec.md",
+        "docs/specs/active/schoolswapMVP/tasks.md"
+      ],
+      "attempt": 1,
+      "checkpoint": {
+        "base_commit": null,
+        "code_resolution": "unavailable",
+        "head_commit": null,
+        "working_tree_dirty": true
+      },
+      "command": "propose",
+      "end_reason": "workflow_completed",
+      "ended_at": "2026-12-30T16:05:55.049Z",
+      "entry_id": "entry-004fb2f0b07abb12",
+      "helixharness_version": "1.2.3",
+      "platform": "codex",
+      "quality": {},
+      "session_hash": "session-d57839dedd0a9b043c2a7afd3d93d339",
+      "stage_kind": "requirement",
+      "started_at": "2026-12-30T16:01:41.570Z",
+      "status": "completed",
+      "trigger": "user_command"
+    },
+    {
+      "actor": {
+        "user_name": null,
+        "user_name_source": "unavailable"
+      },
+      "artifacts": [],
+      "attempt": 1,
+      "checkpoint": {
+        "base_commit": null,
+        "code_resolution": "unavailable",
+        "head_commit": null,
+        "working_tree_dirty": true
+      },
+      "command": "apply",
+      "end_reason": "required_check_unavailable",
+      "ended_at": "2026-12-30T16:57:23.141Z",
+      "entry_id": "entry-c92a0f3618a668f5",
+      "helixharness_version": "1.2.3",
+      "platform": "codex",
+      "quality": {},
+      "session_hash": "session-d57839dedd0a9b043c2a7afd3d93d339",
+      "stage_kind": "coding",
+      "started_at": "2026-12-30T16:09:27.707Z",
+      "status": "blocked",
+      "trigger": "user_command"
+    },
+    {
+      "actor": {
+        "user_name": null,
+        "user_name_source": "unavailable"
+      },
+      "artifacts": [
+        "docs/specs/active/schoolswapMVP/verify-report.md"
+      ],
+      "attempt": 2,
+      "checkpoint": {
+        "base_commit": null,
+        "code_resolution": "unavailable",
+        "head_commit": null,
+        "working_tree_dirty": true
+      },
+      "command": "apply",
+      "end_reason": "workflow_completed",
+      "ended_at": "2026-12-30T17:59:13.429Z",
+      "entry_id": "entry-99fa2a146544a173",
+      "helixharness_version": "1.2.3",
+      "platform": "codex",
+      "quality": {
+        "must_fix_rounds": 2,
+        "spec_verdict": "APPROVE",
+        "standards_verdict": "APPROVE",
+        "verification": "passed"
+      },
+      "session_hash": "session-d57839dedd0a9b043c2a7afd3d93d339",
+      "stage_kind": "coding",
+      "started_at": "2026-12-30T17:10:40.120Z",
+      "status": "completed",
+      "trigger": "user_command"
+    },
+    {
+      "actor": {
+        "user_name": null,
+        "user_name_source": "unavailable"
+      },
+      "artifacts": [
+        "docs/specs/completed/schoolswapMVP/spec.md",
+        "docs/specs/completed/schoolswapMVP/tasks.md",
+        "docs/specs/completed/schoolswapMVP/verify-report.md"
+      ],
+      "attempt": 1,
+      "checkpoint": {
+        "base_commit": null,
+        "code_resolution": "unavailable",
+        "head_commit": "6a925d483681221f8a8bfe386e8580cd3bf32ea7",
+        "working_tree_dirty": true
+      },
+      "command": "archive",
+      "end_reason": "workflow_completed",
+      "ended_at": "2026-12-31T16:54:45.351Z",
+      "entry_id": "entry-1f936d31375d7b52",
+      "helixharness_version": "1.2.3",
+      "platform": "codex",
+      "quality": {},
+      "session_hash": "session-d57839dedd0a9b043c2a7afd3d93d339",
+      "stage_kind": "archive",
+      "started_at": "2026-12-31T15:37:25.642Z",
+      "status": "completed",
+      "trigger": "user_command"
+    }
+  ],
+  "feature": "schoolswapMVP",
+  "last_updated": "2026-12-31T16:54:45.351Z",
+  "project": {
+    "name": "bishej"
+  },
+  "requirement": {
+    "id": "req_0fba433dd07f1a529b2639c0",
+    "name": "schoolswapMVP"
+  },
+  "schema": "helixharness-eval-ledger/1.0",
+  "schema_version": "1.0",
+  "status": "archived"
+}
