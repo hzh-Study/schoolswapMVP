@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.campus.schoolswap.orders.OrderMapper">
+    <resultMap id="orderRow" type="edu.campus.schoolswap.orders.OrderRow">
+        <constructor>
+            <idArg column="id" javaType="_long"/>
+            <arg column="order_id" javaType="java.lang.String"/>
+            <arg column="product_id" javaType="java.lang.String"/>
+            <arg column="buyer_id" javaType="java.lang.String"/>
+            <arg column="seller_id" javaType="java.lang.String"/>
+            <arg column="product_title" javaType="java.lang.String"/>
+            <arg column="buyer_name" javaType="java.lang.String"/>
+            <arg column="seller_name" javaType="java.lang.String"/>
+            <arg column="product_price" javaType="java.math.BigDecimal"/>
+            <arg column="contact_name" javaType="java.lang.String"/>
+            <arg column="contact_phone" javaType="java.lang.String"/>
+            <arg column="note" javaType="java.lang.String"/>
+            <arg column="order_status" javaType="_int"/>
+            <arg column="cancel_reason" javaType="java.lang.String"/>
+            <arg column="create_time" javaType="java.lang.String"/>
+            <arg column="update_time" javaType="java.lang.String"/>
+            <arg column="request_fingerprint" javaType="java.lang.String"/>
+        </constructor>
+    </resultMap>
+    <sql id="selectColumns">
+        o.id, o.order_id, o.product_id, o.buyer_id, o.seller_id, p.title AS product_title,
+        b.display_name AS buyer_name, s.display_name AS seller_name, o.product_price,
+        o.contact_name, o.contact_phone, o.note, o.order_status, o.cancel_reason,
+        o.create_time, o.update_time, o.request_fingerprint
+    </sql>
+    <sql id="participants">
+        FROM ss_order o
+        JOIN ss_product p ON p.product_id = o.product_id AND p.is_deleted = 0
+        JOIN ss_user b ON b.user_id = o.buyer_id AND b.is_deleted = 0
+        JOIN ss_user s ON s.user_id = o.seller_id AND s.is_deleted = 0
+    </sql>
+    <insert id="insert">
+        INSERT INTO ss_order (order_id, product_id, buyer_id, seller_id, product_price,
+                              contact_name, contact_phone, note, request_id, request_fingerprint, order_status, is_deleted)
+        VALUES (#{orderId}, #{productId}, #{buyerId}, #{sellerId}, #{price}, #{request.contactName},
+                #{request.contactPhone}, COALESCE(#{request.note}, ''), #{requestId}, #{fingerprint}, 0, 0)
+    </insert>
+    <select id="findById" resultMap="orderRow">
+        SELECT <include refid="selectColumns"/><include refid="participants"/>
+        WHERE o.order_id = #{orderId} AND o.is_deleted = 0
+    </select>
+    <select id="findByRequestId" resultMap="orderRow">
+        SELECT <include refid="selectColumns"/><include refid="participants"/>
+        WHERE o.buyer_id = #{buyerId} AND o.request_id = #{requestId} AND o.is_deleted = 0
+    </select>
+    <select id="findByRequestIdForUpdate" resultMap="orderRow">
+        SELECT <include refid="selectColumns"/><include refid="participants"/>
+        WHERE o.buyer_id = #{buyerId} AND o.request_id = #{requestId} AND o.is_deleted = 0
+        FOR UPDATE
+    </select>
+    <select id="findForParticipant" resultMap="orderRow">
+        SELECT <include refid="selectColumns"/><include refid="participants"/>
+        WHERE o.is_deleted = 0 AND (o.buyer_id = #{userId} OR o.seller_id = #{userId})
+        ORDER BY o.create_time DESC, o.id DESC
+    </select>
+    <update id="confirm">
+        UPDATE ss_order SET order_status = 1, update_time = CURRENT_TIMESTAMP
+        WHERE order_id = #{orderId} AND seller_id = #{sellerId} AND order_status = 0 AND is_deleted = 0
+    </update>
+    <update id="cancelByBuyer">
+        UPDATE ss_order SET order_status = 3, cancel_reason = 'buyer_cancelled', update_time = CURRENT_TIMESTAMP
+        WHERE order_id = #{orderId} AND buyer_id = #{buyerId} AND order_status = 0 AND is_deleted = 0
+    </update>
+    <update id="rejectBySeller">
+        UPDATE ss_order SET order_status = 3, cancel_reason = 'seller_rejected', update_time = CURRENT_TIMESTAMP
+        WHERE order_id = #{orderId} AND seller_id = #{sellerId} AND order_status = 0 AND is_deleted = 0
+    </update>
+    <update id="cancelBySeller">
+        UPDATE ss_order SET order_status = 3, cancel_reason = 'mutual_agreement', update_time = CURRENT_TIMESTAMP
+        WHERE order_id = #{orderId} AND seller_id = #{sellerId} AND order_status = 1 AND is_deleted = 0
+    </update>
+    <update id="complete">
+        UPDATE ss_order SET order_status = 2, update_time = CURRENT_TIMESTAMP
+        WHERE order_id = #{orderId} AND seller_id = #{sellerId} AND order_status = 1 AND is_deleted = 0
+    </update>
+</mapper>

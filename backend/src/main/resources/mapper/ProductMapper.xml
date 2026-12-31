@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.campus.schoolswap.listing.ProductMapper">
+    <resultMap id="productRow" type="edu.campus.schoolswap.listing.ProductRow">
+        <constructor>
+            <idArg column="id" javaType="_long"/>
+            <arg column="product_id" javaType="java.lang.String"/>
+            <arg column="seller_id" javaType="java.lang.String"/>
+            <arg column="seller_name" javaType="java.lang.String"/>
+            <arg column="title" javaType="java.lang.String"/>
+            <arg column="description" javaType="java.lang.String"/>
+            <arg column="category" javaType="java.lang.String"/>
+            <arg column="price" javaType="java.math.BigDecimal"/>
+            <arg column="product_condition" javaType="java.lang.String"/>
+            <arg column="pickup_location" javaType="java.lang.String"/>
+            <arg column="product_status" javaType="_int"/>
+            <arg column="create_time" javaType="java.lang.String"/>
+            <arg column="request_fingerprint" javaType="java.lang.String"/>
+        </constructor>
+    </resultMap>
+    <sql id="selectColumns">
+        p.id, p.product_id, p.seller_id, u.display_name AS seller_name, p.title, p.description,
+        p.category, p.price, p.product_condition, p.pickup_location, p.product_status, p.create_time,
+        p.request_fingerprint
+    </sql>
+    <insert id="insert">
+        INSERT INTO ss_product (product_id, seller_id, request_id, request_fingerprint, title, description, category, price,
+                                product_condition, pickup_location, product_status, is_deleted)
+        VALUES (#{productId}, #{sellerId}, #{requestId}, #{requestFingerprint}, #{request.title}, #{request.description}, #{request.category},
+                #{request.price}, #{request.condition}, #{request.pickupLocation}, 0, 0)
+    </insert>
+    <select id="findById" resultMap="productRow">
+        SELECT <include refid="selectColumns"/>
+        FROM ss_product p JOIN ss_user u ON u.user_id = p.seller_id AND u.is_deleted = 0
+        WHERE p.product_id = #{productId} AND p.is_deleted = 0
+    </select>
+    <select id="findByRequestId" resultMap="productRow">
+        SELECT <include refid="selectColumns"/>
+        FROM ss_product p JOIN ss_user u ON u.user_id = p.seller_id AND u.is_deleted = 0
+        WHERE p.seller_id = #{sellerId} AND p.request_id = #{requestId} AND p.is_deleted = 0
+    </select>
+    <select id="findByRequestIdForUpdate" resultMap="productRow">
+        SELECT <include refid="selectColumns"/>
+        FROM ss_product p JOIN ss_user u ON u.user_id = p.seller_id AND u.is_deleted = 0
+        WHERE p.seller_id = #{sellerId} AND p.request_id = #{requestId} AND p.is_deleted = 0
+        FOR UPDATE
+    </select>
+    <select id="search" resultMap="productRow">
+        SELECT <include refid="selectColumns"/>
+        FROM ss_product p JOIN ss_user u ON u.user_id = p.seller_id AND u.is_deleted = 0 AND u.account_status = 0
+        <where>
+            p.product_status = 0 AND p.is_deleted = 0
+            <if test="keyword != null and keyword != ''">
+                AND (p.title LIKE CONCAT('%', #{keyword}, '%') OR p.description LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="category != null and category != ''">AND p.category = #{category}</if>
+            <if test="minPrice != null">AND p.price &gt;= #{minPrice}</if>
+            <if test="maxPrice != null">AND p.price &lt;= #{maxPrice}</if>
+        </where>
+        ORDER BY p.create_time DESC, p.id DESC
+    </select>
+    <update id="updateOwned">
+        UPDATE ss_product SET title = #{request.title}, description = #{request.description}, category = #{request.category},
+            price = #{request.price}, product_condition = #{request.condition}, pickup_location = #{request.pickupLocation},
+            update_time = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND seller_id = #{sellerId} AND product_status = 0 AND is_deleted = 0
+    </update>
+    <update id="setOwnedStatus">
+        UPDATE ss_product SET product_status = #{status}, update_time = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND seller_id = #{sellerId} AND product_status IN (0, 3) AND is_deleted = 0
+    </update>
+    <update id="takeDown">
+        UPDATE ss_product SET product_status = 2, update_time = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND product_status IN (0, 3) AND is_deleted = 0
+    </update>
+    <update id="reserveForOrder">
+        UPDATE ss_product SET product_status = 3, update_time = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND product_status = 0 AND is_deleted = 0
+    </update>
+    <update id="restoreReserved">
+        UPDATE ss_product SET product_status = 0, update_time = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND product_status = 3 AND is_deleted = 0
+    </update>
+    <update id="markSold">
+        UPDATE ss_product SET product_status = 1, update_time = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND product_status IN (2, 3) AND is_deleted = 0
+    </update>
+</mapper>

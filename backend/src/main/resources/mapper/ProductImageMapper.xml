@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.campus.schoolswap.listing.ProductImageMapper">
+    <resultMap id="imageRow" type="edu.campus.schoolswap.listing.ProductImageRow">
+        <constructor>
+            <arg column="image_id" javaType="java.lang.String"/>
+            <arg column="relative_path" javaType="java.lang.String"/>
+            <arg column="sort_no" javaType="_int"/>
+        </constructor>
+    </resultMap>
+    <insert id="insert">
+        INSERT INTO ss_product_image (image_id, product_id, relative_path, sort_no, is_deleted)
+        VALUES (#{imageId}, #{productId}, #{relativePath}, #{sortNo}, 0)
+    </insert>
+    <select id="findByProductId" resultMap="imageRow">
+        SELECT image_id, relative_path, sort_no FROM ss_product_image
+        WHERE product_id = #{productId} AND is_deleted = 0 ORDER BY sort_no ASC, id ASC
+    </select>
+</mapper>
