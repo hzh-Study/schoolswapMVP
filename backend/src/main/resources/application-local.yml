@@ -1,4 +1,6 @@
 app:
+  demo-data:
+    enabled: true
   admin:
     username: ${SCHOOLSWAP_ADMIN_USERNAME:admin}
     password: ${SCHOOLSWAP_ADMIN_PASSWORD:}
