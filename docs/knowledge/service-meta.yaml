@@ -1,0 +1,25 @@
+service: schoolswap
+display_name: 校园拾集（SchoolSwap）
+domain: 校园二手交易
+role: domain
+repo: null
+owners: []
+upstreams:
+  - Vue 3 前端（HTTP/JSON REST API）
+downstreams: []
+owned_data:
+  - ss_user
+  - ss_product
+  - ss_product_image
+  - ss_order
+published_events: []
+consumed_events: []
+capabilities:
+  - 用户注册、认证与账号管理
+  - 商品发布、维护与发现
+  - 商品图片存储与展示
+  - 订单创建与交易状态管理
+status_entities:
+  - 用户账号
+  - 商品
+  - 订单

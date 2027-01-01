@@ -1,0 +1,90 @@
+{
+  "projectType": "fullstack-separated",
+  "detectionLevel": "fast",
+  "confidence": 0.95,
+  "techStack": {
+    "hasBackend": true,
+    "hasFrontend": true
+  },
+  "scanPlan": [
+    "scan-tech",
+    "scan-db",
+    "scan-api",
+    "scan-service",
+    "scan-boundary",
+    "scan-service-meta",
+    "scan-frontend-meta",
+    "scan-frontend-api",
+    "scan-frontend-routes",
+    "scan-frontend-state",
+    "scan-frontend-components",
+    "scan-frontend-tracking"
+  ],
+  "userConfirmed": true,
+  "scanStatus": "completed",
+  "bootstrapStatus": "completed",
+  "deliverables": {
+    "knowledge": {
+      "files": [
+        "docs/knowledge/api-endpoints.md",
+        "docs/knowledge/api/auth-api.md",
+        "docs/knowledge/api/index.md",
+        "docs/knowledge/api/listing-api.md",
+        "docs/knowledge/api/order-api.md",
+        "docs/knowledge/architecture.md",
+        "docs/knowledge/build.md",
+        "docs/knowledge/components.md",
+        "docs/knowledge/database/er.md",
+        "docs/knowledge/database/index.md",
+        "docs/knowledge/domain-mapping.md",
+        "docs/knowledge/domain-model.md",
+        "docs/knowledge/exp/index.md",
+        "docs/knowledge/index.md",
+        "docs/knowledge/prd/index.md",
+        "docs/knowledge/project-context.md",
+        "docs/knowledge/routes.md",
+        "docs/knowledge/service-boundary.md",
+        "docs/knowledge/service-meta.yaml",
+        "docs/knowledge/state.md",
+        "docs/knowledge/structure.md",
+        "docs/knowledge/style.md"
+      ],
+      "count": 22
+    },
+    "harness": {
+      "files": [
+        "docs/harness/architecture/index.md",
+        "docs/harness/architecture/layering.md",
+        "docs/harness/index.md",
+        "docs/harness/infrastructure/api.md",
+        "docs/harness/infrastructure/build.md",
+        "docs/harness/infrastructure/concurrency.md",
+        "docs/harness/infrastructure/database.md",
+        "docs/harness/infrastructure/index.md",
+        "docs/harness/infrastructure/lint.md",
+        "docs/harness/infrastructure/logging.md",
+        "docs/harness/infrastructure/security.md",
+        "docs/harness/infrastructure/types.md",
+        "docs/harness/invariants/api.md",
+        "docs/harness/invariants/biz.md",
+        "docs/harness/invariants/component.md",
+        "docs/harness/invariants/state.md",
+        "docs/harness/linters/index.md",
+        "docs/harness/linters/invariant-check.py",
+        "docs/harness/linters/spec-sync-check.py"
+      ],
+      "count": 19
+    },
+    "hooks": {
+      "files": [
+        "docs/hooks/cr-checklist.md",
+        "docs/hooks/index.md",
+        "docs/hooks/post-action.md"
+      ],
+      "count": 3
+    }
+  },
+  "backendCompletedAt": 1798738659.024703,
+  "frontendCompletedAt": 1798738952.582638,
+  "completedAt": 1798738952.582638
+}
